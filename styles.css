@@ -1,0 +1,84 @@
+body {
+  background-image: url("images/bgimage.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-color: black;
+  color: white;
+  font-family: inter;
+
+}
+
+table,
+th,
+td {
+  border: 1px solid white;
+}
+
+table {
+  border-spacing: 5px;
+}
+
+td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+a:link {
+  color: white;
+  background-color: transparent;
+  text-decoration: none;
+}
+
+a:visited {
+  color: pink;
+  background-color: transparent;
+  text-decoration: none;
+}
+
+a:hover {
+  color: red;
+  background-color: transparent;
+  text-decoration: underline;
+}
+
+a:active {
+  color: yellow;
+  background-color: transparent;
+  text-decoration: underline;
+}
+
+/* add borders to div for testing, set border to 1px */
+div {
+  border: 0px solid red;
+}
+
+iframe {
+  background-color: transparent;
+  /* Optional: removes border */
+
+  overflow-x: auto;
+  overflow-y: none;
+
+
+  border: none;
+
+  -webkit-scrollbar-track {
+    background: #000000;
+  }
+
+
+}
+
+.header_links {
+  font-family: audiowide;
+  font-size: 140%;
+  text-align: center;
+  vertical-align: center;
+}
+
+.header {
+  background-color: #1d3854;
+  font-family: audiowide;
+  color: #BBC9C3;
+}

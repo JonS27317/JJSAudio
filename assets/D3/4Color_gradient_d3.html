@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<!-- This program is a recreation of a color gradient pattern originally programmed in JavaScript.  The original had two colors with the inverted gradients shown in lines traveling across the canvas in horizontal and
+vertical lines.  This version incorporates 4 colors and has the pure colors as samples below the gradient display.  Testing modes included with the colorRand variable.  Setting this to false uses red, green, blue, 
+and black as the four colors and do not change with refresh. -->
+
+<html>
+    <head>
+        <title>4 Color gradient sample in D3</title>
+        <style>
+            body {
+                /* background-color: black; */
+            }
+
+
+        </style>
+    </head>
+<body>
+    <script src="//d3js.org/d3.v3.min.js"></script>
+    <script>
+        //add svg element to the page
+        var w =350, h = 300;
+        var svg = d3.select("body").append("svg")
+        .attr("width", 1.5 * w)
+        .attr("height", 1.5 * h)
+        .attr("border", "2 px solid #222222");
+
+        //variables for the two colors
+        var r1, r2, g1, g2, b1, b2,r3, r4, g3, g4, b3, b4;
+
+        //variables for divisions for each gradient
+        var segments = 100;
+        var cellWidth = w/(segments);
+        var cellHeight = h/(segments);
+        
+        //set colorRand to false in order to test with R/G/B/Bl instead of random colors
+        var colorRand = true;
+
+        //create variables for each color increment on the Top Row (TR)
+        var rIncTR, gIncTR, bIncTR;
+
+         //create variables for each color increment on the Bottom Row (BR)
+        var rIncBR, gIncBR, bIncBR;
+
+        if (colorRand) {
+            //assign values to each color
+            r1 = Math.floor(Math.random()*256); //Upper left Corner
+	        g1 = Math.floor(Math.random()*256);
+	        b1 = Math.floor(Math.random()*256);
+
+	        r2 = Math.floor(Math.random()*256);  //Upper right corner
+	        g2 = Math.floor(Math.random()*256);
+	        b2 = Math.floor(Math.random()*256);
+
+            r3 = Math.floor(Math.random()*256);  //Bottom Left Corner
+	        g3 = Math.floor(Math.random()*256);
+	        b3 = Math.floor(Math.random()*256);
+
+	        r4 = Math.floor(Math.random()*256);  //Bottom Right Corner
+	        g4 = Math.floor(Math.random()*256);
+	        b4 = Math.floor(Math.random()*256);
+        }else {
+       
+            //Standard Colors for Testing
+            r1 = 255;  //Red
+	        g1 = 0;
+	        b1 = 0;
+
+	        r2 = 0;
+    	    g2 = 255;  //Green
+	        b2 = 0;
+
+            r3 = 0;
+    	    g3 = 0;
+	        b3 = 255;  //Blue
+
+	        r4 = 0;  //Black
+	        g4 = 0;
+	        b4 = 0;
+        }
+
+        //create increments for each color based on the difference between the two values for the TR
+	    rIncTR = (r2-r1)/segments;
+	    gIncTR = (g2-g1)/segments;
+	    bIncTR = (b2-b1)/segments;
+
+        //create increments for each color based on the difference between the two values for the (BR)
+	    rIncBR = (r4-r3)/segments;
+	    gIncBR = (g4-g3)/segments;
+	    bIncBR = (b4-b3)/segments;
+
+        for (var i = 0; i < segments; i++){
+
+            //variables for the RGB values for the top (TR) and Bottom (BR)
+            var rTR, gTR, bTR, rBR, gBR, bBr;
+            rTR = (r1 + (i*rIncTR));
+            gTR = (g1 + (i*gIncTR)); 
+            bTR = (b1 + (i*bIncTR)); 
+            rBR = (r3 + (i*rIncBR));
+            gBR = (g3 + (i*gIncBR));
+            bBR = (b3 + (i*bIncBR));
+
+            //variables for the column increase of each segment
+            var rColInc, gColInc, bColInc;
+
+            rColInc = (rBR - rTR)/segments;
+            gColInc = (gBR - gTR)/segments;
+            bColInc = (bBR - bTR)/segments;
+
+
+            for (var j = 0; j < segments; j++){
+        //TOP Half Rectangles
+            svg.append("rect")
+            .attr("x", i * cellWidth)
+            .attr("y", j * cellHeight)
+            .attr("width", cellWidth)
+            .attr("height", cellHeight)
+            .attr("fill", "rgb("+ (rTR + (j * rColInc)) +","+ (gTR + (j * gColInc))+","+(bTR + (j * bColInc))+")");
+        }
+
+        }
+        
+        //vertical lines
+        for (var i = 0; i < segments - 1; i++){
+        svg.append("rect")
+            .attr("x", (i+1) * cellWidth)
+            .attr("y", h / 3)
+            .attr("width", cellWidth/3)
+            .attr("height", h/3)
+            .attr("fill", "rgb("+ (r2-(i*rIncTR)) +","+ (g2-(i*gIncTR))+","+(b2-(i*bIncTR))+")");
+        }
+
+        for (var i = 0; i < segments - 1; i++){
+        svg.append("rect")
+            .attr("x", w / 3)
+            .attr("y", h - (cellHeight* (i+1)))
+            .attr("width", w/3)
+            .attr("height", cellHeight/3)
+            .attr("fill", "rgb("+ (r4-(i*rIncBR)) +","+ (g4-(i*gIncBR))+","+(b4-(i*bIncBR))+")");
+        }
+
+        svg.append("rect")
+            .attr("x", 0)
+            .attr("y", h + cellHeight * 10)
+            .attr("width", w/2)
+            .attr("height", cellHeight * 10)
+            .attr("fill", "rgb("+ (r1) +","+ (g1)+","+(b1)+")");
+
+        svg.append("rect")
+            .attr("x", w/2)
+            .attr("y", h + cellHeight * 10)
+            .attr("width", w/2)
+            .attr("height", cellHeight * 10)
+            .attr("fill", "rgb("+ (r2) +","+ (g2)+","+(b2)+")");
+
+        svg.append("rect")
+            .attr("x", 0)
+            .attr("y", h + cellHeight * 20)
+            .attr("width", w/2)
+            .attr("height", cellHeight * 10)
+            .attr("fill", "rgb("+ (r3) +","+ (g3)+","+(b3)+")");
+
+        svg.append("rect")
+            .attr("x", w/2)
+            .attr("y", h + cellHeight * 20)
+            .attr("width", w/2)
+            .attr("height", cellHeight * 10)
+            .attr("fill", "rgb("+ (r4) +","+ (g4)+","+(b4)+")");
+
+
+    </script>
+
+
+
+</body>
+</html>
