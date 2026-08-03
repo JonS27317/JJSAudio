@@ -12,11 +12,11 @@
   },
   "license": "MIT",
   "author": "Jonathan J. Schroeder",
-  "type": "commonjs",
-  "main": "index.html",
+  "type": "module",
+  "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node index.html"
+    "start": "node index.js"
   },
   "dependencies": {
     "cors": "^2.8.6",
