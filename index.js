@@ -11,7 +11,7 @@ let projects = [];
 const app = express();
 app.use(cors());
 
-const port = 3000;
+const port = 4000;
 
 app.set("view engine", "ejs")
 app.use(express.json());
@@ -54,9 +54,9 @@ app.get('/', (req, res) => {
 //     res.render("projects.ejs", { projectArray: projects });
 // });
 
-// app.get('/contact', (req, res) => {
-//     res.render("contact.ejs");
-// });
+app.get('/contact', (req, res) => {
+    res.render("contact.ejs");
+});
 
 // app.post('/mail', async (req, res) => {
 //     await utils

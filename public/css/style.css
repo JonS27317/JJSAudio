@@ -50,7 +50,7 @@ a:active {
 
 /* add borders to div for testing, set border to 1px */
 div {
-  border: 0px solid red;
+  border: 1px solid red;
 }
 
 iframe {
@@ -81,4 +81,11 @@ iframe {
   background-color: #1d3854;
   font-family: audiowide;
   color: #BBC9C3;
+}
+
+.container {
+  position: relative;
+  /* Parent must be relative */
+  width: 100%;
+  /* height: 500px; */
 }

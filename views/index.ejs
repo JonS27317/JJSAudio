@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="dark">
 
-</html>
-<html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
@@ -24,101 +22,46 @@
 <body>
 
 	<!-- HEADER SECTION, COMMON TO ALL PAGES -->
-	<div class="container">
-		<div class="row justify-content-center align-items-center">
-			<div class="col-lg-2 col-md-* align-items-center" style="max-width: 200px"><a href="index.html"
-					title="Return to Main Page">
-					<img src="images/jjsaudio_logo.jpg" class="img-fluid" alt="JJS Audio Logo"></a>
-			</div>
-			<!-- Text area next to logo -->
-			<div class="col-9">
-				<div class="row">
-					<div class="header col" style="font-size:300%; text-align:center; vertical-align:middle;">Jonathan
-						J.
-						Schroeder </div>
-					<!-- Break to new line -->
-					<div class="w-100"></div>
-					<div class="header col" style="font-size:175%; text-align:center; vertical-align:middle;">Innovative
-						Programming and Problem-Solving for the Theater</div>
+	<%- include('header'); %>
 
-					<!-- Force break to new line -->
-					<div class="w-100"></div>
-					<div class="header_links col-lg-4 col-md-*"><a href="about.html">ABOUT</a></div>
-					<div class="header_links col-lg-4 col-md-*"><a href="contact.html">CONTACT</a></div>
-					<div class="header_links col-lg-4 col-md-*"><a href="testimonials.html">TESTIMONIALS</a></div>
-				</div>
-			</div>
-		</div>
-	</div>
+		<table width="100%">
+			<tr width=100%>
+				<td width=100%>
+					<iframe name="FeaturedProject" id="FeaturedProject" src="featured_Project.html"
+						title="Personal Projects Gallery" width="100%" height="450"></iframe>
+				</td>
+				</td>
+			</tr>
 
-	<!-- <table style="width:100%">
-		<tr>
-			<td rowspan="3" style="width:151px;"><a href="index.html" title="Return to Main Page">
-					<img src="images/jjsaudio_logo.jpg" alt="JJS Audio Logo" style="width:150px;height:150px;">
-			</td>
-			<td colspan="3" style="font-size:300%; text-align:center; vertical-align:middle;"> Jonathan J. Schroeder
-			</td>
-		</tr>
+		</table>
 
-		<tr>
-			<td colspan="3" style="font-size:150%; text-align:top;"> Innovative Programming and Problem-Solving for
-				the
-				Theater</td>
-		</tr>
-		<tr>
-			<td> <a href="about.html">ABOUT</a></td>
-			<td> <a href="contact.html">CONTACT</a></td>
-			<td> <a href="testimonials.html">TESTIMONIALS</a></td>
-		</tr>
+		<!-- Projects section -->
+		<!-- <iframe src="Project_Select.html" title="Personal Projects Gallery" style="width:2000"></iframe> <br> -->
+		<table style="width:100%">
+			<tr>
+				<th style="text-align:left; text-decoration:underline; font-size:150%;">Projects:</th>
+			</tr>
+			<tr>
+				<td colspan="4" height="400">
+					<iframe src="Project_Select.html" title="Personal Projects Gallery" width="100%"
+						height="400"></iframe>
+					<!-- <iframe src="Project_Select.html" title="Personal Projects Gallery" style = "width=100%; height=100%; overflow-y: hidden"></iframe> -->
+				</td>
+			</tr>
+			<tr>
+				<td colspan="4" height="400">
+					<iframe src="Project_Select2.html" title="Personal Projects Gallery" width="100%"
+						height="400"></iframe>
+					<!-- <iframe src="Project_Select.html" title="Personal Projects Gallery" style = "width=100%; height=100%; overflow-y: hidden"></iframe> -->
+				</td>
+			</tr>
 
-	</table> -->
-	</div>
-	<!-- END HEADER SECTION -->
-
-	<!--Projects Feature Section-->
-	<!-- <table style="width:100%;height:400px" style="border=3px">
-	<tr>
-		<td style="width:66%;"> <img src="images/building_demo.png" alt="3D Annimation Example" style="width:600px"> </td>
-		<td>3D Animation Example-  Drawn from reference photos in Maya2026 and imported into UnReal Engine 5.</td>
-	</tr>
-	
-</table> -->
-	<table width="100%">
-		<tr width=100%>
-			<td width=100%>
-				<iframe name="FeaturedProject" id="FeaturedProject" src="featured_Project.html"
-					title="Personal Projects Gallery" width="100%" height="450"></iframe>
-			</td>
-			</td>
-		</tr>
-
-	</table>
-
-	<!-- Projects section -->
-	<!-- <iframe src="Project_Select.html" title="Personal Projects Gallery" style="width:2000"></iframe> <br> -->
-	<table style="width:100%">
-		<tr>
-			<th style="text-align:left; text-decoration:underline; font-size:150%;">Projects:</th>
-		</tr>
-		<tr>
-			<td colspan="4" height="400">
-				<iframe src="Project_Select.html" title="Personal Projects Gallery" width="100%" height="400"></iframe>
-				<!-- <iframe src="Project_Select.html" title="Personal Projects Gallery" style = "width=100%; height=100%; overflow-y: hidden"></iframe> -->
-			</td>
-		</tr>
-		<tr>
-			<td colspan="4" height="400">
-				<iframe src="Project_Select2.html" title="Personal Projects Gallery" width="100%" height="400"></iframe>
-				<!-- <iframe src="Project_Select.html" title="Personal Projects Gallery" style = "width=100%; height=100%; overflow-y: hidden"></iframe> -->
-			</td>
-		</tr>
-
-	</table>
+		</table>
 
 
 
-	<!-- Classes section -->
-	<!-- <table style="width:100%">
+		<!-- Classes section -->
+		<!-- <table style="width:100%">
 	<tr>
 		<th colspan="4" style="text-align:left; text-decoration:underline; font-size:150%;">Classes:</th>
 	</tr>
