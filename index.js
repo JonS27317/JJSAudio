@@ -58,6 +58,14 @@ app.get('/contact', (req, res) => {
     res.render("contact.ejs");
 });
 
+app.get('/about', (req, res) => {
+    res.render("about.ejs");
+});
+
+app.get('/testimonials', (req, res) => {
+    res.render("testimonials.ejs");
+});
+
 // app.post('/mail', async (req, res) => {
 //     await utils
 //         .sendMessage(req.body.sub, req.body.txt)

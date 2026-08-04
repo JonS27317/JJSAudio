@@ -24,7 +24,9 @@
 	<!-- HEADER SECTION, COMMON TO ALL PAGES -->
 	<%- include('header'); %>
 
-		<table width="100%">
+		<%- include('featured_Project'); %>
+
+			<!-- <table width="100%">
 			<tr width=100%>
 				<td width=100%>
 					<iframe name="FeaturedProject" id="FeaturedProject" src="featured_Project.html"
@@ -33,35 +35,35 @@
 				</td>
 			</tr>
 
-		</table>
+		</table> -->
 
-		<!-- Projects section -->
-		<!-- <iframe src="Project_Select.html" title="Personal Projects Gallery" style="width:2000"></iframe> <br> -->
-		<table style="width:100%">
-			<tr>
-				<th style="text-align:left; text-decoration:underline; font-size:150%;">Projects:</th>
-			</tr>
-			<tr>
-				<td colspan="4" height="400">
-					<iframe src="Project_Select.html" title="Personal Projects Gallery" width="100%"
-						height="400"></iframe>
-					<!-- <iframe src="Project_Select.html" title="Personal Projects Gallery" style = "width=100%; height=100%; overflow-y: hidden"></iframe> -->
-				</td>
-			</tr>
-			<tr>
-				<td colspan="4" height="400">
-					<iframe src="Project_Select2.html" title="Personal Projects Gallery" width="100%"
-						height="400"></iframe>
-					<!-- <iframe src="Project_Select.html" title="Personal Projects Gallery" style = "width=100%; height=100%; overflow-y: hidden"></iframe> -->
-				</td>
-			</tr>
+			<!-- Projects section -->
+			<!-- <iframe src="Project_Select.html" title="Personal Projects Gallery" style="width:2000"></iframe> <br> -->
+			<table style="width:100%">
+				<tr>
+					<th style="text-align:left; text-decoration:underline; font-size:150%;">Projects:</th>
+				</tr>
+				<tr>
+					<td colspan="4" height="400">
+						<iframe src="Project_Select.html" title="Personal Projects Gallery" width="100%"
+							height="400"></iframe>
+						<!-- <iframe src="Project_Select.html" title="Personal Projects Gallery" style = "width=100%; height=100%; overflow-y: hidden"></iframe> -->
+					</td>
+				</tr>
+				<tr>
+					<td colspan="4" height="400">
+						<iframe src="Project_Select2.html" title="Personal Projects Gallery" width="100%"
+							height="400"></iframe>
+						<!-- <iframe src="Project_Select.html" title="Personal Projects Gallery" style = "width=100%; height=100%; overflow-y: hidden"></iframe> -->
+					</td>
+				</tr>
 
-		</table>
+			</table>
 
 
 
-		<!-- Classes section -->
-		<!-- <table style="width:100%">
+			<!-- Classes section -->
+			<!-- <table style="width:100%">
 	<tr>
 		<th colspan="4" style="text-align:left; text-decoration:underline; font-size:150%;">Classes:</th>
 	</tr>
@@ -76,6 +78,7 @@
 	</tr>
 </table> -->
 
+			<%- include('footer'); %>
 </body>
 
 </html>
