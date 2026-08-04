@@ -1,0 +1,60 @@
+<!-- Spacer for header -->
+<div class="spacer"></div>
+<h1 class="text-center">Contact Jon!</h1>
+<h3 class="text-center">Reach out with any messages or questions you may have.
+    <br> Let's Connect!
+</h3>
+
+<!-- Contact form -->
+<form id="contact-form" class="needs-validation" novalidate>
+    <div class="row mx-5 align-items-end">
+        <div class="col">
+            <Label> First name:</Label>
+            <input type="text" id="first-name" class="form-control" aria-label="First name" required>
+            <div id="firstNameFeedback" class="invalid-feedback">
+                Please Enter Your First Name
+            </div>
+        </div>
+        <div class="col-2">
+            <Label> Middle initial:</Label>
+            <input type="text" id="middle-name" class="form-control" aria-label="Middle Initial" required>
+            <div id="middleNameFeedback" class="invalid-feedback">
+                Please Enter Your Middle Initial
+            </div>
+        </div>
+        <div class="col">
+            <Label> Last name:</Label>
+            <input type="text" id="last-name" class="form-control" aria-label="Last name" required>
+            <div id="lastNameFeedback" class="invalid-feedback">
+                Please Enter Your Last Name
+            </div>
+        </div>
+    </div>
+    <div class="m-5">
+        <Label> Email Address:</Label>
+        <input type="email" id="mail" class="form-control" id="exampleInputEmail1" aria-label="Email Address" required>
+        <div id="emailFeedback" class="invalid-feedback">
+            Format should be example@example.net
+        </div>
+
+    </div>
+    <div class=" m-5">
+        <Label> Please Enter your Message or Question:</Label>
+        <textarea class="form-control" id="msg" rows="6" required></textarea>
+        <div id="messageFeedback" class="invalid-feedback">
+            Please Enter Your Question or Message
+        </div>
+    </div>
+    <div class="col-m-2 mx-5">
+        <button id="send-contact" type="submit" class=" btn btn-primary">Submit</button>
+        <span class="m-2" id="contact-button-response"></span>
+        <span class="m-2" id="result"></span>
+    </div>
+
+</form>
+
+<script type="module" src="/js/contact.js"></script>
+<script type="module" src="/js/index.js"></script>
+</body>
+
+</html>
