@@ -29,6 +29,7 @@ app.use(express.static('public'));
 //         .catch(next);
 // });
 // app call when using local information
+
 app.get('/', (req, res) => {
     if (data.length === 0) {
         return res.sender("index.js", { projectArray: [], featuredProject: [] });
