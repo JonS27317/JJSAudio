@@ -2,6 +2,7 @@ import express from 'express';
 import dotenv from 'dotenv';
 import * as utils from "./utils/utils.js";
 import cors from "cors";
+import * as db from "./utils/database.js";
 
 dotenv.config();
 // import * as db from './utils/database.js';
@@ -30,7 +31,12 @@ app.use(express.static('public'));
 // });
 // app call when using local information
 
-app.get('/', (req, res) => {
+app.get('/', async (req, res) => {
+    await db.connect()
+        .then(async () => {
+            projects = await db.getAllProjects();
+            console.log(projects);
+        })
     if (data.length === 0) {
         return res.sender("index.js", { projectArray: [], featuredProject: [] });
     }
