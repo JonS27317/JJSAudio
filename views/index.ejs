@@ -26,48 +26,15 @@
 
 		<%- include('featured_Project'); %>
 
-			<!-- <table width="100%">
-			<tr width=100%>
-				<td width=100%>
-					<iframe name="FeaturedProject" id="FeaturedProject" src="featured_Project.html"
-						title="Personal Projects Gallery" width="100%" height="450"></iframe>
-				</td>
-				</td>
-			</tr>
-
-		</table> -->
-
-			<!-- Projects section -->
-			<!-- <iframe src="Project_Select.html" title="Personal Projects Gallery" style="width:2000"></iframe> <br> -->
-			<!-- <table style="width:100%"> -->
-			<!-- <tr> -->
-			<!-- <th style="text-align:left; text-decoration:underline; font-size:150%;">Projects:</th> -->
-			<!-- </tr> -->
-			<!-- <tr> -->
-			<!-- <td colspan="4" height="400"> -->
-			<!-- <iframe src="Project_Select.html" title="Personal Projects Gallery" width="100%" -->
-			<!-- height="400"></iframe> -->
-			<!-- <iframe src="Project_Select.html" title="Personal Projects Gallery" style = "width=100%; height=100%; overflow-y: hidden"></iframe> -->
-			<!-- </td> -->
-			<!-- </tr> -->
-			<!-- <tr> -->
-			<!-- <td colspan="4" height="400"> -->
-			<!-- <iframe src="Project_Select2.html" title="Personal Projects Gallery" width="100%" -->
-			<!-- height="400"></iframe> -->
-			<!-- <iframe src="Project_Select.html" title="Personal Projects Gallery" style = "width=100%; height=100%; overflow-y: hidden"></iframe> -->
-			<!-- </td> -->
-			<!-- </tr> -->
-
-			<!-- </table> -->
 
 			<div class="album py-5 bg-body-tertiary">
 				<div class="container">
 
-					<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3">
+					<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 px-2">
 						<% projectArray.forEach((item, index)=> { %>
 							<%- include('projectCard', { image: item.img_url, name: item.project_name , subtitle:
 								item.project_sub , description: item.project_description, author: item.project_auth ,
-								date: item.project_date, languages: item.project_lang }) %>
+								date: item.project_date, languages: item.project_lang, link: item.project_page }) %>
 								<% }); %>
 					</div>
 

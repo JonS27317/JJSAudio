@@ -75,6 +75,43 @@ app.get('/about', (req, res) => {
     res.render("about.ejs");
 });
 
+app.get('/4gradient_feature', (req, res) => {
+    res.render("4gradient_feature.ejs");
+});
+
+app.get('/jacobs_ladder_feature', (req, res) => {
+    res.render("jacobs_ladder_feature.ejs");
+});
+
+app.get('/autumleaves_feature', (req, res) => {
+    res.render("autumleaves_feature.ejs");
+});
+
+app.get('/spatterpaint_feature', (req, res) => {
+    res.render("spatterpaint_feature.ejs");
+});
+
+app.get('/minesweeper_feature', (req, res) => {
+    res.render("minesweeper_feature.ejs");
+});
+app.get('/gradient_feature', (req, res) => {
+    res.render("gradient_feature.ejs");
+});
+
+app.get('/threecharts_feature', (req, res) => {
+    res.render("threecharts_feature.ejs");
+});
+
+app.get('/baseball_feature', (req, res) => {
+    res.render("baseball_feature.ejs");
+});
+
+app.get('/building_feature', (req, res) => {
+    res.render("featured_Project.ejs");
+});
+
+
+
 app.get('/testimonials', (req, res) => {
     res.render("testimonials.ejs");
 });

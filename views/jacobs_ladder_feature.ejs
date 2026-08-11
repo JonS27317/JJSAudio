@@ -1,0 +1,33 @@
+<html>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+<link rel="stylesheet" href="css/style.css">
+
+<head>
+
+</head>
+
+<body>
+    <%- include('header') %>
+        <table style="width:100%; height:500px" style="border=0px">
+            <tr>
+                <td> <video autoplay loop width="75%">
+                        <source src="/images/Jacobs_ladder_Vid.mp4" type="video/mp4" style="height:25%">
+                </td>
+                <td width="50%">Jacob's Ladder Simulation - Composition for Masters program. Assignment was exploring 3D
+                    modeling. <br><br>
+                    Inspired by the electrical arcs that form in thunderstorms and in the old physics demonstrations.
+                    <br><br>The composition is 3D and can be set to rotate. Written in Processing <br><br>
+                    <cite>J. Schroeder, 2025</cite>
+                </td>
+            </tr>
+
+        </table>
+        <%- include('return_button') %>
+            <%- include('footer') %>
+</body>
+
+</html>
