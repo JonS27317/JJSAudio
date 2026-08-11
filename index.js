@@ -35,7 +35,8 @@ app.get('/', async (req, res) => {
     await db.connect()
         .then(async () => {
             projects = await db.getAllProjects();
-            console.log(projects);
+            //test if database is connecting
+            //console.log(projects);
         })
     if (data.length === 0) {
         return res.sender("index.js", { projectArray: [], featuredProject: [] });
@@ -44,7 +45,7 @@ app.get('/', async (req, res) => {
     let featuredRand = Math.floor(Math.random() * data.length);
 
     res.render("index.ejs", {
-        projectArray: data,
+        projectArray: projects,
         featuredProject: [featuredRand]
     });
 });
@@ -60,6 +61,11 @@ app.get('/', async (req, res) => {
 // app.get('/projects', async (req, res) => {
 //     res.render("projects.ejs", { projectArray: projects });
 // });
+
+
+app.get('/projects', (req, res) => {
+    res.render("projects.ejs", { projectArray: projects });
+})
 
 app.get('/contact', (req, res) => {
     res.render("contact.ejs");
