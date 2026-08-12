@@ -107,7 +107,7 @@ app.get('/baseball_feature', (req, res) => {
 });
 
 app.get('/building_feature', (req, res) => {
-    res.render("featured_Project.ejs");
+    res.render("building_feature.ejs");
 });
 
 

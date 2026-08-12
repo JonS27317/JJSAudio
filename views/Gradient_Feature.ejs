@@ -1,0 +1,117 @@
+<html>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+<link rel="stylesheet" href="css/style.css">
+
+<head>
+
+</head>
+
+<body>
+    <%- include('header') %>
+
+        <table style="width:100%; height:500px" style="border:0px">
+            <tr>
+                <td>
+                    <canvas id="canvas" width="700" height="400" style="border:2 px solid #222222;">
+                        HTML5 Canvas not Supported
+                    </canvas>
+                    <script>
+                        //javascript embeded in HTML
+                        //create variables for start and end colors (r,g,b)
+                        var r1, r2, g1, g2, b1, b2;
+
+                        //set number of divisions for each gradient
+                        var segments = 100;
+                        var cellWidth = canvas.width / (segments);
+
+                        //create variables for color increments
+                        var rInc, gInc, bInc;
+
+                        //assign values to each color.  color will not change each draw but will on refresh
+                        r1 = Math.floor(Math.random() * 256);
+                        g1 = Math.floor(Math.random() * 256);
+                        b1 = Math.floor(Math.random() * 256);
+
+                        r2 = Math.floor(Math.random() * 256);
+                        g2 = Math.floor(Math.random() * 256);
+                        b2 = Math.floor(Math.random() * 256);
+
+                        //create increments for each color based on the difference between the two values
+                        rInc = (r2 - r1) / segments;
+                        gInc = (g2 - g1) / segments;
+                        bInc = (b2 - b1) / segments;
+
+                        //inital state function, sets drawing in motion
+                        function init() {
+
+                            window.requestAnimationFrame(draw);
+
+                        }
+
+                        //creates the draw function for painting
+                        function draw() {
+
+                            //create drawing canvas and get context
+                            var canvas = document.getElementById('canvas');
+                            var ctx = canvas.getContext('2d');
+
+                            //clears the canvas each time draw is run
+                            ctx.clearRect(0, 0, canvas.width, canvas.height);
+                            ctx.save();
+
+                            ctx.globalAlpha = 0.2;
+                            ctx.fillStyle = '#999999';
+                            ctx.rect(0, 0, canvas.width, canvas.height);
+                            ctx.fill();
+                            ctx.restore();
+
+                            ctx.globalAlpha = 1;
+                            ctx.save();
+
+                            //nexted for loop to create full page gradient
+                            for (j = 0; j < segments; j++) {
+
+                                for (i = 0; i < segments; i++) {
+                                    var rVal = r1 + (i * rInc);
+                                    var gVal = g1 + (i * gInc);
+                                    var bVal = b1 + (i * bInc);
+
+                                    ctx.fillStyle = "rgb(" + rVal + "," + gVal + "," + bVal + ")";
+
+                                    ctx.fillRect(i * cellWidth, j * cellWidth, cellWidth, cellWidth);
+
+
+                                    //draw two sets of bars across screen.
+                                    ctx.fillRect(canvas.width - (cellWidth * i), canvas.height / 3, 2, canvas.height / 3);
+                                    ctx.fillRect(canvas.width / 3, canvas.height - (cellWidth * i), canvas.width / 3, 2);
+                                };
+                            };
+
+
+                            ctx.restore();
+
+
+
+                            //window.requestAnimationFrame(draw);
+                        };
+
+                        init();
+                    </script>
+                </td>
+                <td width="40%" height="400">Gradients - Composition of generative art. Each time the page reloads, the
+                    gradients are recreated. <br><br>
+                    Written in html<br><br>
+                    <cite>J. Schroeder, 2026</cite>
+                </td>
+            </tr>
+
+        </table>
+        <%- include('return_button') %>
+            <%- include('footer') %>
+</body>
+
+</html>
